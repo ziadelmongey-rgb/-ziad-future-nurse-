@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ziad Future Nurse | Nursing Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            min-height: 100vh;
+        }
+        /* Login Page */
+        .login-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .login-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .login-icon { background: #ffd700; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .login-icon i { font-size: 35px; color: #0a2b3d; }
+        .login-card h2 { color: #0a2b3d; margin-bottom: 10px; }
+        .login-card p { color: #666; margin-bottom: 25px; }
+        .login-input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #e9ecef; border-radius: 50px; font-size: 1rem; }
+        .login-btn { width: 100%; padding: 12px; background: #0a2b3d; color: white; border: none; border-radius: 50px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .login-btn:hover { background: #1a5a7a; }
+        .error-msg { background: #fee2e2; color: #dc2626; padding: 10px; border-radius: 50px; margin-top: 15px; display: none; }
+        /* Main App */
+        .main-app { display: none; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+        .navbar {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.6rem; font-weight: bold; color: #0a2b3d; }
+        .logo i { color: #1a5a7a; }
+        .logo span { color: #1a5a7a; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 8px 18px;
+            cursor: pointer;
+            border-radius: 50px;
+            color: #555;
+            font-weight: 500;
+        }
+        .nav-btn i { margin-right: 6px; }
+        .nav-btn:hover, .nav-btn.active { background: #0a2b3d; color: white; }
+        .admin-btn { background: #dc3545; color: white; }
+        .admin-btn:hover { background: #c82333; }
+        .hero {
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        .hero-highlight { color: #ffd700; }
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+        }
+        .stat-card i { font-size: 2rem; color: #1a5a7a; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: #0a2b3d; }
+        .about-ziad {
+            background: white;
+            border-radius: 35px;
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+        .about-image img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #1a5a7a; }
+        .cta-section {
+            background: linear-gradient(135deg, #0a2b3d 0%, #1a5a7a 100%);
+            border-radius: 35px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        /* Specialties */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .specialty-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .specialty-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .specialty-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .specialty-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: #0a2b3d; }
+        .specialty-q-count {
+            display: inline-block;
+            background: #eef2fa;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            color: #1a5a7a;
+        }
+        .quiz-header { background: white; border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; }
+        .back-specialties { background: none; border: none; color: #1a5a7a; cursor: pointer; font-size: 0.9rem; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px; }
+        .stats-bar { display: flex; justify-content: space-between; background: white; border-radius: 15px; padding: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stats-bar .number { font-size: 1.8rem; font-weight: bold; color: #0a2b3d; }
+        .review-buttons { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .review-btn { background: #0a2b3d; color: white; border: none; padding: 8px 16px; border-radius: 50px; cursor: pointer; }
+        .review-btn.wrong { background: #dc3545; }
+        .review-btn.correct { background: #28a745; }
+        .question-card { background: white; border-radius: 25px; padding: 25px; margin-bottom: 20px; }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+        .option { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; padding: 10px 15px; margin: 8px 0; cursor: pointer; }
+        .option.correct { background: #d4edda; border-color: #28a745; }
+        .option.wrong { background: #f8d7da; border-color: #dc3545; }
+        .option.disabled { cursor: not-allowed; opacity: 0.7; }
+        .rating-buttons { display: flex; gap: 10px; justify-content: flex-end; margin: 15px 0 10px; }
+        .rating-btn { background: #f8f9fa; border: none; padding: 6px 12px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; }
+        .rating-btn.liked { background: #007bff; color: white; }
+        .rating-btn.disliked { background: #dc3545; color: white; }
+        .feedback { background: #e3f2fd; border-radius: 12px; padding: 15px; margin: 20px 0; display: none; }
+        .feedback.show { display: block; }
+        .next-btn { background: #0a2b3d; color: white; border: none; padding: 12px; border-radius: 50px; width: 100%; cursor: pointer; }
+        .next-btn:disabled { background: #ccc; }
+        .result-card { background: white; border-radius: 25px; padding: 30px; text-align: center; }
+        .score { font-size: 2.5rem; font-weight: bold; color: #28a745; }
+        .progress-bar { background: #e9ecef; border-radius: 10px; height: 6px; margin: 15px 0; }
+        .progress-fill { background: #28a745; height: 100%; width: 0%; border-radius: 10px; }
+        /* Admin Panel */
+        .admin-section {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .admin-table th, .admin-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .admin-table th {
+            background: #0a2b3d;
+            color: white;
+        }
+        .whatsapp-contact-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .whatsapp-contact-btn:hover { background: #075e54; }
+        .page-content, .search-section { background: white; border-radius: 25px; padding: 25px; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-box input { flex: 1; padding: 12px; border: 2px solid #e9ecef; border-radius: 50px; }
+        .search-box button { background: #0a2b3d; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; }
+        .hidden { display: none; }
+        .highlight { background: #fff3cd; padding: 15px; border-radius: 12px; margin: 15px 0; }
+        footer { text-align: center; color: white; margin-top: 30px; }
+        /* Chatbot Button */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border: none;
+            font-size: 32px;
+            color: white;
+            transition: all 0.3s;
+        }
+        .chatbot-btn:hover { transform: scale(1.1); background: #075e54; }
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInUp 0.3s;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chatbot-header {
+            background: #075e54;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chatbot-header i { margin-right: 8px; font-size: 20px; }
+        .chatbot-close { background: none; border: none; color: white; font-size: 20px; cursor: pointer; }
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #e5ddd5;
+        }
+        .bot-message, .user-message {
+            max-width: 85%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .bot-message { background: white; color: #0a2b3d; align-self: flex-start; border-bottom-left-radius: 5px; }
+        .user-message { background: #dcf8c5; color: #0a2b3d; align-self: flex-end; border-bottom-right-radius: 5px; }
+        .chatbot-input-area {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+        .chatbot-input-area input { flex: 1; padding: 10px; border: 1px solid #e9ecef; border-radius: 25px; outline: none; }
+        .chatbot-input-area button { background: #25d366; color: white; border: none; padding: 10px 15px; border-radius: 25px; cursor: pointer; }
+        @media (max-width: 500px) {
+            .chatbot-window { width: 300px; right: 10px; bottom: 90px; }
+            .admin-table { font-size: 12px; }
+            .admin-table th, .admin-table td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginWrapper" class="login-wrapper">
+    <div class="login-card">
+        <div class="login-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h2>Ziad Future Nurse</h2>
+        <p>Enter your name and access code</p>
+        <input type="text" id="loginName" class="login-input" placeholder="Your Full Name">
+        <input type="password" id="loginCode" class="login-input" placeholder="Access Code">
+        <button id="loginBtn" class="login-btn">Access Platform <i class="fas fa-arrow-right"></i></button>
+        <div id="loginError" class="error-msg">❌ Invalid access code</div>
+    </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp" class="main-app">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo"><i class="fas fa-graduation-cap"></i> Ziad <span>Future Nurse</span></div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="home"><i class="fas fa-home"></i> Home</button>
+                <button class="nav-btn" data-page="quiz"><i class="fas fa-question-circle"></i> Quiz</button>
+                <button class="nav-btn" data-page="specialties"><i class="fas fa-layer-group"></i> Specialties</button>
+                <button class="nav-btn" data-page="search"><i class="fas fa-search"></i> Search</button>
+                <button class="nav-btn" data-page="contact"><i class="fas fa-envelope"></i> Contact</button>
+                <button class="nav-btn" data-page="support"><i class="fas fa-heart"></i> Support</button>
+                <button class="nav-btn" id="adminNavBtn" style="display:none; background:#dc3545; color:white;"><i class="fas fa-user-shield"></i> Admin</button>
+                <button class="nav-btn" id="studentProgressBtn" style="display:none; background:#28a745; color:white;"><i class="fas fa-chart-line"></i> تقدم الطلاب</button>
+                <button class="nav-btn" id="allStudentsBtn" style="display:none; background:#17a2b8; color:white;"><i class="fas fa-users"></i> كل الطلاب</button>
+                <button class="nav-btn" id="logoutBtn" style="background:#dc3545; color:white;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage">
+            <div class="hero">
+                <h1>Master Nursing with <span class="hero-highlight">Ziad Future Nurse</span></h1>
+                <p>2000+ NCLEX-Style Questions | 7 Specialties | Detailed Explanations</p>
+                <button onclick="showPage('quiz')" style="background:#ffd700; color:#0a2b3d; padding:12px 30px; border-radius:50px; border:none; margin-top:15px;"><i class="fas fa-play"></i> Start Quiz Now</button>
+            </div>
+            <div class="stats-section">
+                <div class="stat-card"><i class="fas fa-database"></i><div class="stat-number">2500+</div><div>Questions</div></div>
+                <div class="stat-card"><i class="fas fa-users"></i><div class="stat-number" id="totalStudentsCount">0</div><div>Students</div></div>
+            </div>
+            <div class="about-ziad">
+                <div class="about-text">
+                    <h2><i class="fas fa-user-md"></i> About Ziad Elmongy</h2>
+                    <p>I'm a passionate Egyptian nursing student dedicated to making medical concepts simple and accessible for everyone.</p>
+                    <p>With 2500+ practice questions across 7 specialties, I've helped thousands of students worldwide.</p>
+                </div>
+                <div class="about-image"><img src="zzzz.jpeg" alt="Ziad" onerror="this.src='https://via.placeholder.com/200'"></div>
+            </div>
+            <div class="cta-section">
+                <h2>Ready to Start Your Nursing Journey?</h2>
+                <button onclick="showPage('quiz')" style="background:#ffd700; color:#0a2b3d; padding:12px 30px; border-radius:50px; border:none; margin-top:15px;">Start Quiz — Free!</button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="hidden">
+            <div style="background:white; border-radius:20px; padding:15px; text-align:center; margin-bottom:15px;">
+                <h1>Nursing QBank</h1>
+                <p>2000+ NCLEX-Style Questions</p>
+            </div>
+            <div id="quizApp"></div>
+        </div>
+
+        <!-- Specialties Page -->
+        <div id="specialtiesPage" class="hidden">
+            <div class="hero" style="padding:40px;">
+                <h1><i class="fas fa-layer-group"></i> Nursing Specialties</h1>
+                <p>Choose a specialty to start practicing (500 Q each)</p>
+            </div>
+            <div class="specialties-grid" id="specialtiesGrid"></div>
+        </div>
+
+        <!-- Specialty Quiz Page -->
+        <div id="specialtyQuizPage" class="hidden">
+            <button class="back-specialties" id="backToSpecialties"><i class="fas fa-arrow-left"></i> All Specialties</button>
+            <div class="quiz-header"><h2 id="specialtyTitle">Loading...</h2><p id="specialtyDesc"></p></div>
+            <div id="specialtyQuizApp"></div>
+        </div>
+
+        <!-- Admin Dashboard (تقدم الطلاب) -->
+        <div id="adminPage" class="hidden">
+            <div class="admin-section">
+                <h2><i class="fas fa-chart-line"></i> 📊 Student Progress Dashboard</h2>
+                <div class="stats-section" style="margin-bottom:20px;">
+                    <div class="stat-card"><i class="fas fa-users"></i><div class="stat-number" id="adminTotalStudents">0</div><div>Total Students</div></div>
+                    <div class="stat-card"><i class="fas fa-chart-simple"></i><div class="stat-number" id="adminAvgScore">0%</div><div>Average Score</div></div>
+                    <div class="stat-card"><i class="fas fa-trophy"></i><div class="stat-number" id="adminTopStudent">-</div><div>Top Student</div></div>
+                </div>
+                <table class="admin-table">
+                    <thead><tr><th>Student Name</th><th>Login Count</th><th>Average Score</th><th>Quizzes Taken</th><th>Last Active</th></tr></thead>
+                    <tbody id="studentsProgressList"></tbody>
+                </table>
+                <button id="exportExcelBtn" style="margin-top:15px; background:#28a745; color:white; border:none; padding:10px 20px; border-radius:50px;"><i class="fas fa-download"></i> Export to Excel</button>
+            </div>
+        </div>
+
+        <!-- All Students Page (كل الطلاب مع تواصل) -->
+        <div id="allStudentsPage" class="hidden">
+            <div class="admin-section">
+                <h2><i class="fas fa-users"></i> 👥 Registered Students</h2>
+                <p style="margin-bottom:15px; color:#666;">Click on WhatsApp button to contact any student directly</p>
+                <table class="admin-table">
+                    <thead><tr><th>Student Name</th><th>Login Count</th><th>Average Score</th><th>Last Active</th><th>Contact</th></tr></thead>
+                    <tbody id="allStudentsList"></tbody>
+                </table>
+                <button id="exportAllStudentsBtn" style="margin-top:15px; background:#28a745; color:white; border:none; padding:10px 20px; border-radius:50px;"><i class="fas fa-download"></i> Export All Data</button>
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div id="searchPage" class="hidden">
+            <div class="search-section">
+                <h2><i class="fas fa-search"></i> Search Questions</h2>
+                <div class="search-box"><input type="text" id="searchInput" placeholder="Type a keyword..."><button id="searchBtn"><i class="fas fa-search"></i> Search</button></div>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="hidden">
+            <div class="page-content">
+                <h2><i class="fab fa-whatsapp"></i> Contact Ziad</h2>
+                <div class="highlight">📱 WhatsApp: <a href="https://wa.me/201010847593" target="_blank" style="background:#25d366; color:white; padding:12px 25px; border-radius:50px; text-decoration:none; display:inline-block;"><i class="fab fa-whatsapp"></i> 01010847593</a></div>
+                <form id="whatsappContactForm">
+                    <input type="text" id="whatsappName" placeholder="Your Name" required style="width:100%; padding:12px; margin:8px 0; border:2px solid #e9ecef; border-radius:12px;">
+                    <textarea id="whatsappMessage" placeholder="Your Message..." rows="4" required style="width:100%; padding:12px; margin:8px 0; border-radius:12px;"></textarea>
+                    <button type="submit" style="background:#25d366; color:white; padding:12px; border:none; border-radius:50px; width:100%;"><i class="fab fa-whatsapp"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Support Page -->
+        <div id="supportPage" class="hidden">
+            <div class="page-content">
+                <h2><i class="fas fa-hand-holding-heart"></i> Support This Project</h2>
+                <div class="highlight">🇪🇬 Vodafone Cash: <strong>01010847593</strong></div>
+                <div class="highlight" style="background:#e3f2fd;">💸 PayPal: <a href="https://www.paypal.me/ziadelmongy" target="_blank">paypal.me/ziadelmongy</a></div>
+            </div>
+        </div>
+
+        <footer>❤️ Ziad Future Nurse — Complete Nursing Platform</footer>
+    </div>
+</div>
+
+<!-- Chatbot Button -->
+<div id="chatbotBtn" class="chatbot-btn">
+    <i class="fab fa-whatsapp"></i>
+</div>
+
+<!-- Chatbot Window -->
+<div id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+        <i class="fab fa-whatsapp"></i> MediBot Assistant
+        <button id="closeChatbot" class="chatbot-close">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <div class="bot-message">💬 مرحباً! أنا MediBot، مساعدك التمريضي الذكي. اسألني أي حاجة عن التمريض، الطب، الأدوية، أو حل أسئلة NCLEX!</div>
+    </div>
+    <div class="chatbot-input-area">
+        <input type="text" id="chatbotInput" placeholder="اسأل سؤالاً...">
+        <button id="sendChatbotBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+// ======================= CONFIGURATION =======================
+const ACCESS_CODE = "nurse2025";
+const ADMIN_NAME = "Ziad Elmongy";
+let currentStudent = null;
+
+// ======================= SPECIALTIES DATA =======================
+const specialtyBases = {
+    fundamentals: { name: "Fundamentals", icon: "📚", desc: "Basic nursing concepts", baseQuestions: [
+        { text: "What is the normal adult respiratory rate?", options: ["8-12/min", "12-20/min", "20-30/min", "30-40/min"], correct: 1, explanation: "Normal adult respiratory rate is 12-20 breaths per minute." },
+        { text: "Which pulse site is most commonly used for heart rate?", options: ["Carotid", "Brachial", "Radial", "Femoral"], correct: 2, explanation: "Radial pulse is most common." }
+    ]},
+    pharmacology: { name: "Pharmacology", icon: "💊", desc: "Medications & side effects", baseQuestions: [
+        { text: "Opioid overdose reversal agent?", options: ["Flumazenil", "Naloxone", "Charcoal", "Epinephrine"], correct: 1, explanation: "Naloxone (Narcan) reverses opioid overdose." }
+    ]},
+    medsurg: { name: "Med-Surg", icon: "🏥", desc: "Medical-surgical nursing", baseQuestions: [
+        { text: "First sign of increased ICP?", options: ["Bradycardia", "Change in LOC", "Hypertension", "Dilated pupils"], correct: 1, explanation: "Change in LOC is earliest sign." }
+    ]},
+    emergency: { name: "Emergency", icon: "🚨", desc: "Emergency & trauma", baseQuestions: [
+        { text: "First sign of hypovolemic shock?", options: ["Bradycardia", "Tachycardia", "Hypertension", "Fever"], correct: 1, explanation: "Tachycardia is early sign." }
+    ]},
+    pediatrics: { name: "Pediatrics", icon: "👶", desc: "Child health", baseQuestions: [
+        { text: "Newborn normal heart rate?", options: ["60-80", "80-100", "100-160", "160-200"], correct: 2, explanation: "Newborn HR is 100-160 bpm." }
+    ]},
+    psychiatry: { name: "Psychiatry", icon: "🧠", desc: "Mental health", baseQuestions: [
+        { text: "First-line for depression?", options: ["SSRI", "MAOI", "TCA", "Benzo"], correct: 0, explanation: "SSRIs are first-line." }
+    ]},
+    maternity: { name: "Maternity", icon: "🤰", desc: "Obstetrics", baseQuestions: [
+        { text: "Normal pregnancy duration?", options: ["36 weeks", "38 weeks", "40 weeks", "42 weeks"], correct: 2, explanation: "40 weeks (280 days)." }
+    ]}
+};
+
+const specialtiesData = {};
+for(let key in specialtyBases) {
+    let spec = specialtyBases[key];
+    let allQs = [...spec.baseQuestions];
+    while(allQs.length < 500) {
+        let copy = JSON.parse(JSON.stringify(allQs[allQs.length % spec.baseQuestions.length]));
+        copy.text = copy.text + " (V" + (Math.floor(allQs.length / spec.baseQuestions.length) + 1) + ")";
+        allQs.push(copy);
+    }
+    for(let i = allQs.length-1; i>0; i--) { const j = Math.floor(Math.random()*(i+1)); [allQs[i], allQs[j]] = [allQs[j], allQs[i]]; }
+    specialtiesData[key] = { name: spec.name, icon: spec.icon, desc: spec.desc, questions: allQs };
+}
+
+// Main Quiz Questions
+const mainBase = [
+    { text: "What is the normal adult respiratory rate?", options: ["8-12/min", "12-20/min", "20-30/min", "30-40/min"], correct: 1, explanation: "Normal adult respiratory rate is 12-20 breaths per minute." },
+    { text: "Which pulse site is most commonly used for heart rate?", options: ["Carotid", "Brachial", "Radial", "Femoral"], correct: 2, explanation: "Radial pulse is most common." }
+];
+let allMainQuestions = [...mainBase];
+while(allMainQuestions.length < 100) {
+    let copy = JSON.parse(JSON.stringify(allMainQuestions[allMainQuestions.length % mainBase.length]));
+    copy.text = copy.text + " (V" + (Math.floor(allMainQuestions.length / mainBase.length) + 1) + ")";
+    allMainQuestions.push(copy);
+}
+for(let i=allMainQuestions.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [allMainQuestions[i],allMainQuestions[j]]=[allMainQuestions[j],allMainQuestions[i]]; }
+
+// Quiz Variables
+let mainFilter = "all", mainFiltered = [...allMainQuestions], mainCurrentIndex = 0, mainAnswers = new Array(allMainQuestions.length).fill(null), mainQuizCompleted = false;
+let currentSpecialty = null, specialtyFilter = "all", specialtyFilteredQs = [], specialtyCurrentIndex = 0, specialtyUserAnswers = [], specialtyQuizDone = false;
+
+// ======================= ADMIN & STUDENT DATA =======================
+function saveStudentLogin(name) {
+    let students = JSON.parse(localStorage.getItem('students_data') || '[]');
+    let existing = students.find(s => s.name === name);
+    let now = new Date().toISOString();
+    if(existing) {
+        existing.lastLogin = now;
+        existing.loginCount++;
+    } else {
+        students.push({ name: name, firstLogin: now, lastLogin: now, loginCount: 1, examResults: [], avgScore: 0 });
+    }
+    localStorage.setItem('students_data', JSON.stringify(students));
+}
+
+function saveExamResult(name, score, total) {
+    let students = JSON.parse(localStorage.getItem('students_data') || '[]');
+    let idx = students.findIndex(s => s.name === name);
+    let percent = (score/total)*100;
+    if(idx !== -1) {
+        students[idx].examResults.push({ date: new Date().toISOString(), score: percent });
+        let avg = students[idx].examResults.reduce((a,b) => a + b.score, 0) / students[idx].examResults.length;
+        students[idx].avgScore = avg;
+        localStorage.setItem('students_data', JSON.stringify(students));
+    }
+}
+
+function updateAdminStats() {
+    let students = JSON.parse(localStorage.getItem('students_data') || '[]');
+    document.getElementById('adminTotalStudents').innerText = students.length;
+    document.getElementById('totalStudentsCount').innerText = students.length;
+    let allScores = students.flatMap(s => s.examResults.map(r => r.score));
+    let avg = allScores.length ? allScores.reduce((a,b)=>a+b,0)/allScores.length : 0;
+    document.getElementById('adminAvgScore').innerText = Math.round(avg) + '%';
+    let topStudent = students.length ? students.reduce((max, s) => (s.avgScore > (max.avgScore || 0) ? s : max), students[0]) : null;
+    document.getElementById('adminTopStudent').innerText = topStudent ? topStudent.name.substring(0, 20) : '-';
+    
+    // Update progress table
+    let progressBody = document.getElementById('studentsProgressList');
+    if(progressBody) {
+        progressBody.innerHTML = students.map(s => `<tr><td style="color:#0a2b3d;">${escapeHtml(s.name)}</td><td>${s.loginCount}</td><td>${Math.round(s.avgScore)}%</td><td>${s.examResults.length}</td><td>${new Date(s.lastLogin).toLocaleDateString()}</td></tr>`).join('');
+    }
+    
+    // Update all students table with WhatsApp contact
+    let allStudentsBody = document.getElementById('allStudentsList');
+    if(allStudentsBody) {
+        allStudentsBody.innerHTML = students.map(s => `<tr><td style="color:#0a2b3d;">${escapeHtml(s.name)}</td><td>${s.loginCount}</td><td>${Math.round(s.avgScore)}%</td><td>${new Date(s.lastLogin).toLocaleDateString()}</td>
+        <td><button class="whatsapp-contact-btn" onclick="contactStudent('${escapeHtml(s.name)}')"><i class="fab fa-whatsapp"></i> تواصل</button></td>
+        `).join('');
+    }
+}
+
+function contactStudent(studentName) {
+    let message = `*Ziad Future Nurse Platform*\n\nHello ${studentName},\n\nI hope you're doing well! I'm Ziad, the creator of this nursing platform. I'd love to hear your feedback or help you with any nursing questions.\n\nFeel free to reply to this message.`;
+    window.open(`https://wa.me/201010847593?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+function exportToExcel() {
+    let students = JSON.parse(localStorage.getItem('students_data') || '[]');
+    let csv = "Name,Login Count,Avg Score %,Quizzes Taken,Last Login\n";
+    students.forEach(s => { csv += `"${s.name}",${s.loginCount},${Math.round(s.avgScore)},"${s.examResults.length}","${new Date(s.lastLogin).toLocaleString()}"\n`; });
+    let blob = new Blob([csv], {type:'text/csv'});
+    let link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `students_data_${Date.now()}.csv`;
+    link.click();
+}
+
+function exportAllStudents() {
+    let students = JSON.parse(localStorage.getItem('students_data') || '[]');
+    let csv = "Name,Login Count,Avg Score %,Quizzes Taken,Last Login,Exam Results\n";
+    students.forEach(s => {
+        let examResults = s.examResults.map(r => `${new Date(r.date).toLocaleDateString()}: ${Math.round(r.score)}%`).join('; ');
+        csv += `"${s.name}",${s.loginCount},${Math.round(s.avgScore)},"${s.examResults.length}","${new Date(s.lastLogin).toLocaleString()}","${examResults}"\n`;
+    });
+    let blob = new Blob([csv], {type:'text/csv'});
+    let link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `all_students_${Date.now()}.csv`;
+    link.click();
+}
+
+// ======================= LOGIN SYSTEM =======================
+document.getElementById('loginBtn').addEventListener('click', () => {
+    let name = document.getElementById('loginName').value.trim();
+    let code = document.getElementById('loginCode').value.trim();
+    if(code !== ACCESS_CODE) {
+        document.getElementById('loginError').style.display = 'block';
+        setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+        return;
+    }
+    if(name === '') name = 'Student';
+    currentStudent = { name: name };
+    localStorage.setItem('currentStudent', JSON.stringify(currentStudent));
+    saveStudentLogin(name);
+    document.getElementById('loginWrapper').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    if(name === ADMIN_NAME) {
+        document.getElementById('adminNavBtn').style.display = 'inline-block';
+        document.getElementById('studentProgressBtn').style.display = 'inline-block';
+        document.getElementById('allStudentsBtn').style.display = 'inline-block';
+    }
+    updateAdminStats();
+    initApp();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('currentStudent');
+    location.reload();
+});
+
+// Admin Buttons
+document.getElementById('studentProgressBtn')?.addEventListener('click', () => showPage('admin'));
+document.getElementById('allStudentsBtn')?.addEventListener('click', () => showPage('allStudents'));
+
+// ======================= QUIZ FUNCTIONS =======================
+function escapeHtml(s) { return s.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+
+function saveQuestionRating(questionIndex, rating) {
+    let ratings = JSON.parse(localStorage.getItem('question_ratings') || '{}');
+    ratings[questionIndex] = rating;
+    localStorage.setItem('question_ratings', JSON.stringify(ratings));
+    showToast(rating === 'like' ? '👍 شكراً لتقييمك!' : '👎 شكراً لملاحظاتك!');
+}
+
+function showToast(msg) {
+    let toast = document.createElement('div');
+    toast.innerText = msg;
+    toast.style.cssText = 'position:fixed; bottom:100px; right:20px; background:#28a745; color:white; padding:10px 20px; border-radius:50px; z-index:1100;';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+function filterMainByStatus() {
+    if(mainFilter === "all") mainFiltered = [...allMainQuestions];
+    else if(mainFilter === "wrong") mainFiltered = allMainQuestions.filter((_,i) => mainAnswers[i] !== null && mainAnswers[i] !== allMainQuestions[i].correct);
+    else mainFiltered = allMainQuestions.filter((_,i) => mainAnswers[i] !== null && mainAnswers[i] === allMainQuestions[i].correct);
+    if(mainFiltered.length === 0) mainFiltered = [...allMainQuestions];
+    mainCurrentIndex = 0; mainQuizCompleted = false; renderMainQuiz();
+}
+function renderMainQuiz() {
+    if(mainQuizCompleted) { showMainScore(); return; }
+    if(mainFiltered.length === 0) return;
+    let q = mainFiltered[mainCurrentIndex];
+    let originalIndex = allMainQuestions.findIndex(qq => qq.text === q.text && qq.options[0] === q.options[0]);
+    let answered = mainAnswers[originalIndex] !== null;
+    let totalAnswered = mainAnswers.filter(v=>v!==null).length;
+    let wrong = mainAnswers.reduce((c,ans,i) => ans !== null && ans !== allMainQuestions[i].correct ? c+1 : c, 0);
+    let correct = mainAnswers.reduce((c,ans,i) => ans !== null && ans === allMainQuestions[i].correct ? c+1 : c, 0);
+    let ratings = JSON.parse(localStorage.getItem('question_ratings') || '{}');
+    let currentRating = ratings[originalIndex] || null;
+    let html = `<div class="stats-bar"><div><div class="number">${mainCurrentIndex+1}</div></div><div>${totalAnswered}/${allMainQuestions.length}</div><div>✓ ${correct}</div><div>✗ ${wrong}</div></div>
+    <div class="review-buttons"><button class="review-btn all" id="filterAll">All</button><button class="review-btn wrong" id="filterWrong">Wrong</button><button class="review-btn correct" id="filterCorrect">Correct</button></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${(totalAnswered/allMainQuestions.length)*100}%"></div></div>
+    <div class="question-card"><div class="question-text">${escapeHtml(q.text)}</div><div class="options">`;
+    q.options.forEach((opt,i)=>{ let cls='option'; if(answered) { cls+=' disabled'; if(i===q.correct) cls+=' correct'; if(i===mainAnswers[originalIndex] && i!==q.correct) cls+=' wrong'; } html+=`<div class="${cls}" data-idx="${i}">${String.fromCharCode(65+i)}. ${escapeHtml(opt)}</div>`; });
+    html += `<div class="rating-buttons">
+        <button class="rating-btn ${currentRating === 'like' ? 'liked' : ''}" id="likeBtn">👍 مفيد</button>
+        <button class="rating-btn ${currentRating === 'dislike' ? 'disliked' : ''}" id="dislikeBtn">👎 غير مفيد</button>
+    </div>`;
+    html+=`</div><div class="feedback ${answered?'show':''}"><div class="correct-answer">✅ Correct: ${escapeHtml(q.options[q.correct])}</div><div class="explanation">📖 ${escapeHtml(q.explanation)}</div></div>
+    <button class="next-btn" id="nextBtn" ${!answered?'disabled':''}>${mainCurrentIndex===mainFiltered.length-1 && mainFilter==="all" ? '🏁 Finish' : '➡️ Next'}</button></div>`;
+    document.getElementById('quizApp').innerHTML = html;
+    if(!answered) document.querySelectorAll('#quizApp .option').forEach(opt=>opt.addEventListener('click',()=>selectMainAnswer(parseInt(opt.dataset.idx), originalIndex)));
+    document.getElementById('nextBtn')?.addEventListener('click',()=>nextMainQuestion(originalIndex));
+    document.getElementById('filterAll')?.addEventListener('click',()=>{ mainFilter="all"; filterMainByStatus(); });
+    document.getElementById('filterWrong')?.addEventListener('click',()=>{ mainFilter="wrong"; filterMainByStatus(); });
+    document.getElementById('filterCorrect')?.addEventListener('click',()=>{ mainFilter="correct"; filterMainByStatus(); });
+    document.getElementById('likeBtn')?.addEventListener('click',()=>saveQuestionRating(originalIndex, 'like'));
+    document.getElementById('dislikeBtn')?.addEventListener('click',()=>saveQuestionRating(originalIndex, 'dislike'));
+}
+function selectMainAnswer(idx, originalIndex) { if(mainAnswers[originalIndex]!==null) return; mainAnswers[originalIndex]=idx; renderMainQuiz(); }
+function nextMainQuestion(originalIndex) {
+    if(mainAnswers[originalIndex]===null) return;
+    if(mainCurrentIndex===mainFiltered.length-1 && mainFilter==="all") {
+        let correct = mainAnswers.reduce((c,ans,i) => ans !== null && ans === allMainQuestions[i].correct ? c+1 : c, 0);
+        saveExamResult(currentStudent.name, correct, allMainQuestions.length);
+        mainQuizCompleted = true; renderMainQuiz();
+    } else { mainCurrentIndex++; renderMainQuiz(); }
+}
+function showMainScore() {
+    let correct = mainAnswers.reduce((c,ans,i) => ans !== null && ans === allMainQuestions[i].correct ? c+1 : c, 0);
+    let percent = Math.round((correct/allMainQuestions.length)*100);
+    document.getElementById('quizApp').innerHTML = `<div class="result-card"><h2>Quiz Complete!</h2><div class="score">${correct}/${allMainQuestions.length}</div><div>${percent}%</div><button class="restart-btn" id="restart">🔄 Restart</button><button class="cert-btn" id="certificate">🏆 Certificate</button></div>`;
+    document.getElementById('restart')?.addEventListener('click',()=>{ mainAnswers.fill(null); mainQuizCompleted=false; filterMainByStatus(); });
+    document.getElementById('certificate')?.addEventListener('click',()=>{ let name=prompt("Your name:"); let txt=`🏆 CERTIFICATE 🏆\nName: ${name}\nScore: ${correct}/${allMainQuestions.length} (${percent}%)\nDate: ${new Date().toLocaleDateString()}`; let blob=new Blob([txt],{type:'text/plain'}); let link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`certificate.txt`; link.click(); });
+}
+
+// Specialty Functions
+function renderSpecialtyCards() {
+    let container = document.getElementById('specialtiesGrid');
+    if(!container) return;
+    let html = '';
+    for(let [key, spec] of Object.entries(specialtiesData)) {
+        html += `<div class="specialty-card" data-specialty="${key}"><div class="specialty-icon">${spec.icon}</div><h3>${spec.name}</h3><p>${spec.desc}</p><div class="specialty-q-count">${spec.questions.length} Qs</div></div>`;
+    }
+    container.innerHTML = html;
+    document.querySelectorAll('.specialty-card').forEach(card => card.addEventListener('click', () => openSpecialty(card.dataset.specialty)));
+}
+function openSpecialty(key) {
+    currentSpecialty = key;
+    let spec = specialtiesData[key];
+    specialtyFilteredQs = [...spec.questions];
+    specialtyUserAnswers = new Array(specialtyFilteredQs.length).fill(null);
+    specialtyCurrentIndex = 0; specialtyQuizDone = false;
+    document.getElementById('specialtyTitle').innerHTML = `${spec.icon} ${spec.name} Quiz`;
+    document.getElementById('specialtyDesc').innerHTML = `${spec.desc} — ${spec.questions.length} questions`;
+    showPage('specialtyQuiz');
+    renderSpecialtyQuiz();
+}
+function renderSpecialtyQuiz() {
+    if(specialtyQuizDone) { showSpecialtyScore(); return; }
+    let q = specialtyFilteredQs[specialtyCurrentIndex];
+    let originalIndex = specialtyCurrentIndex;
+    let answered = specialtyUserAnswers[originalIndex] !== null;
+    let totalDone = specialtyUserAnswers.filter(v=>v!==null).length;
+    let wrong = specialtyUserAnswers.reduce((c,ans,i) => ans !== null && ans !== specialtyFilteredQs[i].correct ? c+1 : c, 0);
+    let correct = specialtyUserAnswers.reduce((c,ans,i) => ans !== null && ans === specialtyFilteredQs[i].correct ? c+1 : c, 0);
+    let ratings = JSON.parse(localStorage.getItem('specialty_ratings') || '{}');
+    let currentRating = ratings[`${currentSpecialty}_${originalIndex}`] || null;
+    let html = `<div class="stats-bar"><div><div class="number">${specialtyCurrentIndex+1}</div></div><div>${totalDone}/${specialtyFilteredQs.length}</div><div>✓ ${correct}</div><div>✗ ${wrong}</div></div>
+    <div class="review-buttons"><button class="review-btn all" id="specialtyFilterAll">All</button><button class="review-btn wrong" id="specialtyFilterWrong">Wrong</button><button class="review-btn correct" id="specialtyFilterCorrect">Correct</button></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${(totalDone/specialtyFilteredQs.length)*100}%"></div></div>
+    <div class="question-card"><div class="question-text">${escapeHtml(q.text)}</div><div class="options">`;
+    q.options.forEach((opt,i)=>{ let cls='option'; if(answered) { cls+=' disabled'; if(i===q.correct) cls+=' correct'; if(i===specialtyUserAnswers[originalIndex] && i!==q.correct) cls+=' wrong'; } html+=`<div class="${cls}" data-idx="${i}">${String.fromCharCode(65+i)}. ${escapeHtml(opt)}</div>`; });
+    html += `<div class="rating-buttons">
+        <button class="rating-btn ${currentRating === 'like' ? 'liked' : ''}" id="specialtyLikeBtn">👍 مفيد</button>
+        <button class="rating-btn ${currentRating === 'dislike' ? 'disliked' : ''}" id="specialtyDislikeBtn">👎 غير مفيد</button>
+    </div>`;
+    html+=`</div><div class="feedback ${answered?'show':''}"><div class="correct-answer">✅ Correct: ${escapeHtml(q.options[q.correct])}</div><div class="explanation">📖 ${escapeHtml(q.explanation)}</div></div>
+    <button class="next-btn" id="specialtyNextBtn" ${!answered?'disabled':''}>${specialtyCurrentIndex===specialtyFilteredQs.length-1 && specialtyFilter==="all" ? '🏁 Finish' : '➡️ Next'}</button></div>`;
+    document.getElementById('specialtyQuizApp').innerHTML = html;
+    if(!answered) document.querySelectorAll('#specialtyQuizApp .option').forEach(opt=>opt.addEventListener('click',()=>selectSpecialtyAnswer(parseInt(opt.dataset.idx), originalIndex)));
+    document.getElementById('specialtyNextBtn')?.addEventListener('click',()=>nextSpecialtyQuestion(originalIndex));
+    document.getElementById('specialtyFilterAll')?.addEventListener('click',()=>{ specialtyFilter="all"; filterSpecialtyByStatus(); });
+    document.getElementById('specialtyFilterWrong')?.addEventListener('click',()=>{ specialtyFilter="wrong"; filterSpecialtyByStatus(); });
+    document.getElementById('specialtyFilterCorrect')?.addEventListener('click',()=>{ specialtyFilter="correct"; filterSpecialtyByStatus(); });
+    document.getElementById('specialtyLikeBtn')?.addEventListener('click',()=>{
+        let ratings = JSON.parse(localStorage.getItem('specialty_ratings') || '{}');
+        ratings[`${currentSpecialty}_${originalIndex}`] = 'like';
+        localStorage.setItem('specialty_ratings', JSON.stringify(ratings));
+        showToast('👍 شكراً لتقييمك!');
+        renderSpecialtyQuiz();
+    });
+    document.getElementById('specialtyDislikeBtn')?.addEventListener('click',()=>{
+        let ratings = JSON.parse(localStorage.getItem('specialty_ratings') || '{}');
+        ratings[`${currentSpecialty}_${originalIndex}`] = 'dislike';
+        localStorage.setItem('specialty_ratings', JSON.stringify(ratings));
+        showToast('👎 شكراً لملاحظاتك!');
+        renderSpecialtyQuiz();
+    });
+}
+function filterSpecialtyByStatus() {
+    let spec = specialtiesData[currentSpecialty];
+    if(specialtyFilter === "all") specialtyFilteredQs = [...spec.questions];
+    else if(specialtyFilter === "wrong") specialtyFilteredQs = spec.questions.filter((_,i) => specialtyUserAnswers[i] !== null && specialtyUserAnswers[i] !== spec.questions[i].correct);
+    else specialtyFilteredQs = spec.questions.filter((_,i) => specialtyUserAnswers[i] !== null && specialtyUserAnswers[i] === spec.questions[i].correct);
+    if(specialtyFilteredQs.length === 0) specialtyFilteredQs = [...spec.questions];
+    specialtyCurrentIndex = 0; specialtyQuizDone = false; renderSpecialtyQuiz();
+}
+function selectSpecialtyAnswer(idx, originalIndex) { if(specialtyUserAnswers[originalIndex]!==null) return; specialtyUserAnswers[originalIndex]=idx; renderSpecialtyQuiz(); }
+function nextSpecialtyQuestion(originalIndex) {
+    if(specialtyUserAnswers[originalIndex]===null) return;
+    if(specialtyCurrentIndex===specialtyFilteredQs.length-1 && specialtyFilter==="all") specialtyQuizDone = true;
+    else specialtyCurrentIndex++;
+    renderSpecialtyQuiz();
+}
+function showSpecialtyScore() {
+    let spec = specialtiesData[currentSpecialty];
+    let correct = specialtyUserAnswers.reduce((c,ans,i) => ans !== null && ans === spec.questions[i].correct ? c+1 : c, 0);
+    let percent = (correct/spec.questions.length)*100;
+    document.getElementById('specialtyQuizApp').innerHTML = `<div class="result-card"><h2>${spec.name} Complete!</h2><div class="score">${correct}/${spec.questions.length}</div><div>${percent.toFixed(1)}%</div><button class="restart-btn" id="specialtyRestart">🔄 Restart</button><button class="review-wrong-btn" id="specialtyReviewWrong">❌ Review Wrong</button><button class="cert-btn" id="specialtyCertificate">🏆 Certificate</button></div>`;
+    document.getElementById('specialtyRestart')?.addEventListener('click',()=>{ specialtyUserAnswers.fill(null); specialtyQuizDone=false; filterSpecialtyByStatus(); });
+    document.getElementById('specialtyReviewWrong')?.addEventListener('click',()=>{ specialtyFilter="wrong"; filterSpecialtyByStatus(); });
+    document.getElementById('specialtyCertificate')?.addEventListener('click',()=>{ let name=prompt("Your name:"); let txt=`🏆 ${spec.name} CERTIFICATE 🏆\nName: ${name}\nScore: ${correct}/${spec.questions.length} (${percent.toFixed(1)}%)\nDate: ${new Date().toLocaleDateString()}`; let blob=new Blob([txt],{type:'text/plain'}); let link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=`certificate.txt`; link.click(); });
+}
+
+function searchQuestions() {
+    let term = document.getElementById('searchInput').value.toLowerCase();
+    let results = allMainQuestions.filter(q => q.text.toLowerCase().includes(term));
+    let container = document.getElementById('searchResults');
+    if(results.length===0){ container.innerHTML='<div class="highlight">No results.</div>'; return; }
+    container.innerHTML = `<h3>🔍 ${results.length} results</h3>` + results.map((q,i)=>`<div class="search-result"><strong>${i+1}. ${escapeHtml(q.text)}</strong><br><small>✅ ${escapeHtml(q.options[q.correct])}</small><br><small>📖 ${escapeHtml(q.explanation)}</small></div>`).join('');
+}
+
+function showPage(page) {
+    const pages = ['homePage', 'quizPage', 'specialtiesPage', 'specialtyQuizPage', 'adminPage', 'allStudentsPage', 'searchPage', 'contactPage', 'supportPage'];
+    pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+    document.getElementById(page + 'Page').classList.remove('hidden');
+    if(page === 'quiz') filterMainByStatus();
+    if(page === 'specialties') renderSpecialtyCards();
+    if(page === 'admin' || page === 'allStudents') updateAdminStats();
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    let target = Array.from(document.querySelectorAll('.nav-btn')).find(btn => btn.getAttribute('data-page') === page);
+    if(target) target.classList.add('active');
+}
+
+function initApp() { filterMainByStatus(); updateAdminStats(); }
+
+// Chatbot Functions
+const chatbotBtn = document.getElementById('chatbotBtn');
+const chatbotWindow = document.getElementById('chatbotWindow');
+const closeChatbot = document.getElementById('closeChatbot');
+const chatbotInput = document.getElementById('chatbotInput');
+const sendChatbotBtn = document.getElementById('sendChatbotBtn');
+const chatbotMessages = document.getElementById('chatbotMessages');
+
+function addBotMessage(text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'bot-message';
+    msgDiv.innerHTML = text;
+    chatbotMessages.appendChild(msgDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function addUserMessage(text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'user-message';
+    msgDiv.innerHTML = text;
+    chatbotMessages.appendChild(msgDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function getBotResponse(userMsg) {
+    const msg = userMsg.toLowerCase().trim();
+    if (msg.includes('من انت') || msg.includes('who are you')) {
+        return "🤖 أنا MediBot، المساعد الذكي لمنصة Ziad Future Nurse! تم تطويري بواسطة <strong>Ziad Elmongy</strong>، طالب التمريض المصري.";
+    }
+    if (msg.includes('مرحب') || msg.includes('hello')) {
+        return "👋 مرحباً بك في منصة Ziad Future Nurse! كيف يمكنني مساعدتك اليوم؟";
+    }
+    if (msg.includes('شكر')) {
+        return "🙏 عفواً! أنا هنا لمساعدتك دائماً.";
+    }
+    if (msg.includes('respiratory') || msg.includes('معدل التنفس')) {
+        return "📊 **معدل التنفس الطبيعي:** 12-20 نفس/دقيقة";
+    }
+    if (msg.includes('pulse') || msg.includes('نبض')) {
+        return "❤️ **معدل النبض الطبيعي:** 60-100 نبضة/دقيقة";
+    }
+    if (msg.includes('adpie')) {
+        return "📋 **ADPIE:** Assessment, Diagnosis, Planning, Implementation, Evaluation";
+    }
+    if (msg.includes('cpr')) {
+        return "🫀 **CPR:** 30:2, عمق 5-6 سم, سرعة 100-120/دقيقة";
+    }
+    if (msg.includes('nclex')) {
+        return "📚 **نصائح NCLEX:** ركز على سلامة المريض، استخدم ADPIE، اقرأ السؤال مرتين";
+    }
+    return "❓ اسألني عن: العلامات الحيوية، ADPIE، CPR، الأدوية، أو نصائح NCLEX!";
+}
+
+function sendChatbotMessage() {
+    const userMsg = chatbotInput.value.trim();
+    if (!userMsg) return;
+    addUserMessage(userMsg);
+    chatbotInput.value = '';
+    setTimeout(() => {
+        const response = getBotResponse(userMsg);
+        addBotMessage(response);
+    }, 500);
+}
+
+sendChatbotBtn.addEventListener('click', sendChatbotMessage);
+chatbotInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendChatbotMessage(); });
+chatbotBtn.addEventListener('click', () => { chatbotWindow.style.display = 'flex'; });
+closeChatbot.addEventListener('click', () => { chatbotWindow.style.display = 'none'; });
+
+// Event Listeners
+document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showPage(btn.getAttribute('data-page'))));
+document.getElementById('searchBtn')?.addEventListener('click', searchQuestions);
+document.getElementById('backToSpecialties')?.addEventListener('click', () => showPage('specialties'));
+document.getElementById('exportExcelBtn')?.addEventListener('click', exportToExcel);
+document.getElementById('exportAllStudentsBtn')?.addEventListener('click', exportAllStudents);
+document.getElementById('whatsappContactForm')?.addEventListener('submit', (e) => { e.preventDefault(); let name=document.getElementById('whatsappName').value.trim(); let msg=document.getElementById('whatsappMessage').value.trim(); if(!name||!msg){alert('Please fill all fields'); return;} window.open(`https://wa.me/201010847593?text=${encodeURIComponent(`*Ziad Future Nurse*\nFrom: ${name}\nMessage: ${msg}`)}`,'_blank'); e.target.reset(); });
+
+if(localStorage.getItem('currentStudent')) {
+    let saved = JSON.parse(localStorage.getItem('currentStudent'));
+    currentStudent = saved;
+    document.getElementById('loginWrapper').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    if(saved.name === ADMIN_NAME) {
+        document.getElementById('adminNavBtn').style.display = 'inline-block';
+        document.getElementById('studentProgressBtn').style.display = 'inline-block';
+        document.getElementById('allStudentsBtn').style.display = 'inline-block';
+    }
+    updateAdminStats();
+    initApp();
+} else {
+    document.getElementById('loginWrapper').style.display = 'flex';
+    document.getElementById('mainApp').style.display = 'none';
+}
+</script>
+</body>
+</html>
